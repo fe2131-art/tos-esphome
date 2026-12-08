@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect x="56" y="56" width="400" height="400" rx="96" fill="#1f6f8b"/>
+  <g stroke="#9fd4e8" stroke-width="22" stroke-linecap="round">
+    <path d="M176 116 v44"/>
+    <path d="M256 116 v44"/>
+    <path d="M336 116 v44"/>
+    <path d="M176 352 v44"/>
+    <path d="M256 352 v44"/>
+    <path d="M336 352 v44"/>
+    <path d="M116 176 h44"/>
+    <path d="M116 256 h44"/>
+    <path d="M116 336 h44"/>
+    <path d="M352 176 h44"/>
+    <path d="M352 256 h44"/>
+    <path d="M352 336 h44"/>
+  </g>
+  <rect x="160" y="160" width="192" height="192" rx="28" fill="#ffffff"/>
+  <path d="M256 196 l72 62 h-24 v58 h-96 v-58 h-24 z" fill="#1f6f8b"/>
+  <circle cx="256" cy="286" r="15" fill="#e8a33d"/>
+</svg>

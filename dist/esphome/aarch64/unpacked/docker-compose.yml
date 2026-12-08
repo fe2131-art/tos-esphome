@@ -1,0 +1,67 @@
+version: "3.8"
+
+services:
+  esphome-fe2131art:
+    # Official ESPHome image, release 2026.11.2 (the
+    # upstream calendar versioning; Python Device Builder
+    # dashboard in one container, MIT + GPLv3, port 6052).
+    # This is the image the ESPHome project itself
+    # publishes on Docker Hub as esphome/esphome (its
+    # docker/build.py pushes the same build to Docker Hub
+    # and GHCR).
+    image: esphome/esphome:2026.11.2
+    container_name: esphome-fe2131art
+    hostname: esphome
+    restart: unless-stopped
+    volumes:
+      # Official layout: the single /config volume holds
+      # the device YAML configurations, secrets.yaml, the
+      # dashboard state and the PlatformIO build cache
+      # (the entrypoint keeps the cache under
+      # /config/.esphome). Back the whole TOS data folder
+      # up with the rest of the NAS data, and keep it
+      # private: it contains your device secrets.
+      - /Volume1/DockerAppData/esphome-fe2131art/data:/config
+    # Device Builder dashboard only (it listens on port
+    # 6052 inside the container).
+    ports:
+      - "18136:6052"
+    environment:
+      - TZ=${TZ:-Asia/Shanghai}
+    # No user: override — the image runs as root as
+    # upstream ships it (no User in the image config).
+    # No command: override — the image Entrypoint
+    # (/entrypoint.sh) with the default Cmd
+    # "dashboard /config" starts the Device Builder.
+    # No privileged mode, host networking or device
+    # passthrough: upstream documents the published-port
+    # shape used here as a supported way to run the
+    # dashboard. The trade-offs, disclosed in the .lang
+    # in all 26 languages: mDNS device discovery and
+    # .local name resolution are unavailable without host
+    # networking (give devices a fixed address with
+    # use_address/manual_ip), and USB serial flashing
+    # through the NAS is not included (use OTA updates).
+    # No credentials are packaged and no login is
+    # configured: anyone who can reach the port can use
+    # the dashboard, so the .lang says trusted LAN only
+    # and do not expose it beyond the LAN, in all 26
+    # languages. The first firmware compile downloads
+    # toolchains and packages, so it needs internet
+    # access and extra time and disk space (also
+    # disclosed).
+    healthcheck:
+      # The image's own built-in healthcheck (curl of
+      # /version), with 127.0.0.1 and proxy variables
+      # unset for the probe so a proxy variable cannot
+      # divert it.
+      test: ["CMD-SHELL", "env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY curl --fail http://127.0.0.1:6052/version -A \"HealthCheck\" || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+x-app-meta:
+  web:
+    port: 18136
+    protocol: http

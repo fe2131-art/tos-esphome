@@ -1,60 +1,33 @@
-# ESPHome for TOS 7 (TerraMaster App Center package)
+# esphome for TOS 7 (TerraMaster App Center package)
 
-A TOS 7 **Docker application package** for
-[ESPHome](https://esphome.io/) — the open-source smart-home
-firmware tool: write simple YAML configurations for ESP32
-and ESP8266 devices, compile firmware and update devices
-over the air from the browser dashboard — for TerraMaster
-NAS devices running TOS 7.0+.
-
-Single container, no external database. Packaged from the
-official ESPHome container image,
-`esphome/esphome:2026.11.2`. Device configurations,
-secrets and the build cache are stored in the TOS data
-folder.
-
-## License
-
-ESPHome is licensed under the **MIT** license (Python code)
-and **GPLv3** (C++ code and runtime); see
-`upstream-LICENSE.txt`. There is no commercial carve-out in
-the shipped image.
-
-## First run
-
-No login is configured: anyone who can reach the port can
-use the dashboard, so use it only on a trusted LAN and do
-not expose it beyond the LAN. Without host networking, mDNS
-device discovery and `.local` name resolution are
-unavailable — give devices a fixed address. USB serial
-flashing through the NAS is not included; use OTA updates.
-The first firmware compile downloads toolchains and
-packages, so it needs internet access and extra time and
-disk space.
-
-Only the web interface port is published (18136 → 6052).
+A TOS 7 Docker application package for esphome 2026.11.3-1,
+packaged unmodified from the official upstream Docker image.
+Official site: https://esphome.io/
+Help / documentation: https://esphome.io/
+Source repository: https://github.com/fe2131-art/tos-esphome
+Publisher: fe2131-art
 
 ## Package contents
 
-The submitted package (`esphome-fe2131art.tar.gz`, attached
-to this repository's Releases) follows the TOS 7 Application
-Development Guide: `config.ini`, `esphome-fe2131art.lang`,
-`esphome-fe2131art.svg` and `docker-compose.yml` at the
-archive root. Rebuild it deterministically with:
-
-```bash
-python3 build_packages.py
-```
-
-## Support
-
-- ESPHome project:
-  https://esphome.io/
+The submitted package (`esphome-fe2131art.tar.gz`, attached to this
+repository's Releases) contains exactly four files at the root:
+`config.ini`, `esphome-fe2131art.lang`, `esphome-fe2131art.svg` and
+`docker-compose.yml`, per Chapter 9 of the TOS 7 Application
+Development Guide. This repository holds the package sources
+(`src/`), the build script (`build_packages.py`) and the upstream
+licence text (`upstream-LICENSE.txt`).
 
 ## Privacy policy
 
-Privacy policy: this package stores all application data only in its TOS data folder on this NAS. The packager collects no personal data. Retention period: data is retained only until the user deletes it in the application or uninstalls with data deletion; nothing is retained by the packager. User rights: users can access, correct and delete all of their data at any time through the application and the NAS file manager. Deletion channel: delete the data in the application, remove the app data folder in the NAS file manager, or uninstall with data deletion. Third-party sharing: no data is shared with third parties except as stated in the third-party API disclosure below, and the data actually sent at runtime is limited to what that disclosure states. Security measures: keep the NAS and this application updated, protect the NAS account with a strong password, and use the application on a trusted network. Privacy policy URL: https://github.com/fe2131-art/tos-esphome#privacy-policy
+Privacy policy: this package stores all application data only in its TOS data folder on this NAS. The packager collects no personal data. Retention period: data is retained only until the user deletes it in the application or uninstalls with data deletion; nothing is retained by the packager. User rights: users can access, correct and delete all of their data at any time through the application and the NAS file manager. Deletion channel: delete the data in the application, remove the app data folder in the NAS file manager, or uninstall with data deletion. Third-party sharing: no data is shared with third parties except as stated in the third-party API disclosure below, and the data actually sent at runtime is limited to what that disclosure states. Security measures: keep the NAS and this application updated, protect the NAS account with a strong password, and use the application on a trusted network as described above. Privacy policy URL: https://github.com/fe2131-art/tos-esphome#privacy-policy Licence: packaged unmodified from the official upstream Docker image under the MIT AND GPL-3.0 licence; the full licence text and attribution are in the public source repository https://github.com/fe2131-art/tos-esphome (upstream-LICENSE.txt) and all trademarks belong to their owners. Third-party API disclosure: ESPHome sends no telemetry and needs no cloud account. Compiling firmware downloads toolchains, platforms and libraries from the PlatformIO registry (registry.platformio.org) and framework sources on GitHub. PlatformIO telemetry is disabled in this package (PLATFORMIO_SETTING_ENABLE_TELEMETRY=no). External components and packages you add in YAML contact only the sources you specify.
+
+## Licence
+
+Upstream licence: MIT AND GPL-3.0
+(full text in `upstream-LICENSE.txt`). This packaging is not
+affiliated with or endorsed by the upstream project; all
+trademarks belong to their owners.
 
 ## Third-party API disclosure
 
-Third-party API disclosure: this packaging adds no third-party API calls, analytics or telemetry of its own. Any external connections are made by the upstream application itself as part of its own features (such as integrations, notifications or update checks that the user configures or enables), sending only the data needed for those features to the destinations involved; see the upstream documentation linked above for details.
+Third-party API disclosure: ESPHome sends no telemetry and needs no cloud account. Compiling firmware downloads toolchains, platforms and libraries from the PlatformIO registry (registry.platformio.org) and framework sources on GitHub. PlatformIO telemetry is disabled in this package (PLATFORMIO_SETTING_ENABLE_TELEMETRY=no). External components and packages you add in YAML contact only the sources you specify.

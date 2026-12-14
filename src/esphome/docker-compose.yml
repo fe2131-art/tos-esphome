@@ -2,25 +2,27 @@ version: "3.8"
 
 services:
   __APP_ID__:
-    # Official ESPHome image, release 2026.11.2 (the
+    # Official ESPHome image, release 2026.11.3 (the
     # upstream calendar versioning; Python Device Builder
     # dashboard in one container, MIT + GPLv3, port 6052).
     # This is the image the ESPHome project itself
     # publishes on Docker Hub as esphome/esphome (its
     # docker/build.py pushes the same build to Docker Hub
     # and GHCR).
-    image: esphome/esphome:2026.11.2
+    image: esphome/esphome:2026.11.3
     container_name: __APP_ID__
+    # Non-root (V1 remediation 2026-12-14): runs as 1000:1000.
+    user: "1000:1000"
     hostname: esphome
     restart: unless-stopped
+    # Official layout: the single /config volume holds
+    # the device YAML configurations, secrets.yaml, the
+    # dashboard state and the PlatformIO build cache
+    # (the entrypoint keeps the cache under
+    # /config/.esphome). Back the whole TOS data folder
+    # up with the rest of the NAS data, and keep it
+    # private: it contains your device secrets.
     volumes:
-      # Official layout: the single /config volume holds
-      # the device YAML configurations, secrets.yaml, the
-      # dashboard state and the PlatformIO build cache
-      # (the entrypoint keeps the cache under
-      # /config/.esphome). Back the whole TOS data folder
-      # up with the rest of the NAS data, and keep it
-      # private: it contains your device secrets.
       - /Volume1/DockerAppData/__APP_ID__/data:/config
     # Device Builder dashboard only (it listens on port
     # 6052 inside the container).
@@ -28,7 +30,15 @@ services:
       - "18136:6052"
     environment:
       - TZ=${TZ:-Asia/Shanghai}
-    # No user: override — the image runs as root as
+      # PlatformIO telemetry is per-user; the image disables
+      # it for root only, so disable it explicitly for the
+      # non-root user too. HOME points at the writable
+      # /config volume so PlatformIO's per-user state
+      # (~/.platformio) lands there instead of an
+      # unwritable root home.
+      - PLATFORMIO_SETTING_ENABLE_TELEMETRY=no
+      - HOME=/config
+    # V1 remediation 2026-12-14: user: now set explicitly in this file (previously no user field) — the image runs as root as
     # upstream ships it (no User in the image config).
     # No command: override — the image Entrypoint
     # (/entrypoint.sh) with the default Cmd
